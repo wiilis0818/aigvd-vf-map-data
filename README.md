@@ -1,13 +1,27 @@
-# AIGVD · VF-Map
+# AIGVD · VF-Map | OpenAlex 检索复核
 
-## EXP-001 · V7 OpenAlex 检索复核
+| 版本 | 检索记录 | 可核验证据 |
+| --- | ---: | --- |
+| [2026-12-09 旧版](./2026-12-09-legacy/) | 405 个不同 Work ID | 工作簿中的逐条 ID、分组、分页请求 |
+| [2026-12-14 V7 · EXP-001](./2026-12-14-v7/) | 44,192 个 Works | OpenAlex 并集计数、试查样本、脚本和响应 |
 
-2026-12-14 的五个模块累计命中 53,269 次。OpenAlex 对五式并集返回 44,192 个 Works。该数字来自 API 的 `meta.count`，尚未完成全量下载、版本合并或人工筛选。
+[下载 V7 完整复现包](./EXP001_Code_Review.zip) · [旧版检索式](./2026-12-09-legacy/query.txt) · [V7 检索式](./2026-12-14-v7/queries.txt)
 
-下载 [EXP001_Code_Review.zip](./EXP001_Code_Review.zip) 并解压，在 EXP001_Code_Review 目录阅读 `README_先读.txt`。
+## 两次检索的区别
 
-- 离线核验：`python verify.py`
-- 复查原始响应：`union/ABCDE.json`
-- 重跑并集：`python verify.py --union`（会使用 OpenAlex 查询额度，数据库更新可能导致数量变化）
+两次均检索英文文献，日期从 2018-01-01 到 2026-11-30，含首尾。每个词组内用 OR。
 
-ZIP SHA-256 `e629cb1086d36b26848d8487c16fd9e3fe3c372d87f16396387731f13f4cfb88`
+| 条件 | 12 月 9 日 | 12 月 14 日 |
+| --- | --- | --- |
+| 标题 | 必须命中 11 个治理表达之一 | 无独立标题门槛 |
+| 标题或摘要 | 项目词 AND AI 语境 AND 治理概念 AND 生命周期 | A、B、C 分别与 AI 和 G 相交，D 与 AI 和 L 相交，E 与 AI 和 G2 相交，最后取并集 |
+| 词表 | 35 个项目词加 3 个展开式，另有 AI 8、治理 19、生命周期 15 | 9 组、207 条分组记录、112 个不同表达 |
+| 文献类型 | article、review、preprint、conference-paper、report | 不限 |
+| API 字段 | `search.title` 与 `search.title_and_abstract` | `title_and_abstract.search.exact` |
+| A / B / C / D / E | 144 / 8 / 52 / 294 / 123 | 16,124 / 6,525 / 1,469 / 14,291 / 14,860 |
+
+同一条记录可属于多个模块。旧版的 405 来自逐条记录，V7 的 44,192 来自服务器的 `meta.count`。V7 仅保存了试查样本和计数，尚未完成全量下载、DOI 与版本合并或人工筛选。两个版本的字段、词表、必要条件、类型和查询时间均有变化，数量差异无法单独归因于某一项，也不能据此推断精度或召回率。
+
+## 复查
+
+下载仓库 ZIP 并解压，在仓库根目录运行 `python 2026-12-09-legacy/check.py`。复核 V7 时另行解压根目录的 EXP001_Code_Review.zip，进入 EXP001_Code_Review 后运行 `python verify.py`。两项检查均可离线进行。在线重跑会消耗 OpenAlex 查询额度，索引更新可能改变计数。

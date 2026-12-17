@@ -1,0 +1,26 @@
+filter
+from_publication_date:2018-01-01,to_publication_date:2026-11-30,language:en,type:article|review|preprint|conference-paper|report
+
+search.title_and_abstract
+("data curation" OR "data filtering" OR "data selection" OR "data annotation" OR "annotation guidelines" OR "dataset bias" OR "data governance" OR "value alignment" OR "RLHF" OR "reinforcement learning from human feedback" OR "RLAIF" OR "reinforcement learning from AI feedback" OR "constitutional AI" OR "preference aggregation" OR "reward modeling" OR "DPO" OR "direct preference optimization" OR "safety fine-tuning" OR "model deployment" OR "policy configuration" OR "AI guardrails" OR "model updating" OR "continual learning" OR "value drift" OR "behavioral alignment" OR "participatory AI" OR "decision rights" OR "decision authority" OR "contestability" OR "accountability" OR "stakeholder participation" OR "value-sensitive design" OR "AI lifecycle governance" OR "algorithmic supply chains" OR "end-to-end AI auditing" OR "model lineage" OR "provenance" OR "traceability")
+AND
+("artificial intelligence" OR "machine learning" OR "large language model" OR "foundation model" OR "generative AI" OR "AI system" OR "AI model" OR "language model")
+AND
+("AI governance" OR "data governance" OR "algorithmic governance" OR "model governance" OR "AI regulation" OR "algorithmic accountability" OR "AI accountability" OR "contestability" OR "human oversight" OR "regulatory oversight" OR "decision rights" OR "decision authority" OR "stakeholder participation" OR "participatory AI" OR "value-sensitive design" OR "AI auditing" OR "algorithmic auditing" OR "AI lifecycle governance" OR "end-to-end AI auditing")
+AND
+("training data" OR "data annotation" OR "dataset documentation" OR "model training" OR "post-training" OR "pretraining" OR "model evaluation" OR "model deployment" OR "model updating" OR "model release" OR "AI lifecycle" OR "model lifecycle" OR "model monitoring" OR "model documentation" OR "model card")
+
+search.title
+("governance" OR "regulation" OR "accountability" OR "contestability" OR "oversight" OR "decision rights" OR "decision authority" OR "stakeholder participation" OR "participatory AI" OR "value-sensitive design" OR "auditing")
+
+per_page
+100
+
+sort
+publication_date:asc,display_name:asc
+
+select
+id,display_name,doi,publication_date,language,authorships,primary_location,locations,type,abstract_inverted_index
+
+page
+1
